@@ -1,0 +1,85 @@
+version: "3.0"
+
+intents:
+  - greet
+  - goodbye
+  - inform
+  - request_appointment
+  - cancel_appointment
+  - provide_symptoms
+  - ask_human
+
+entities:
+  - symptoms
+  - age
+  - patient_name
+  - contact_phone
+  - preferred_datetime
+  - comorbidities
+
+slots:
+  symptoms:
+    type: list
+    influence_conversation: true
+    mappings:
+      - type: from_text
+  age:
+    type: text
+    mappings:
+      - type: from_text
+  patient_name:
+    type: text
+    mappings:
+      - type: from_text
+  contact_phone:
+    type: text
+    mappings:
+      - type: from_text
+  duration_days:
+    type: float
+    mappings:
+      - type: from_text
+  triage_score:
+    type: float
+    mappings:
+      - type: from_text
+  triage_outcome:
+    type: text
+    mappings:
+      - type: from_text
+  appointment_id:
+    type: text
+    mappings:
+      - type: from_text
+  appointment_time:
+    type: text
+    mappings:
+      - type: from_text
+  handover_done:
+    type: bool
+    mappings:
+      - type: from_text
+  comorbidities:
+    type: list
+    mappings:
+      - type: from_text
+
+responses:
+  utter_greet:
+    - text: "Hello! I can help with symptom triage and booking appointments."
+  utter_goodbye:
+    - text: "Goodbye! Take care."
+  utter_ask_symptoms:
+    - text: "Please tell me your main symptoms (e.g., 'fever and cough')."
+  utter_ask_age:
+    - text: "How old are you?"
+  utter_ask_contact_phone:
+    - text: "Please provide a phone number so the clinic can contact you."
+
+forms:
+  triage_form:
+    required_slots:
+      - symptoms
+      - age
+      - duration_days
+      - contact_phone

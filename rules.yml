@@ -1,0 +1,9 @@
+version: "3.0"
+rules:
+- rule: Submit triage form
+  condition:
+  - active_loop: triage_form
+  steps:
+  - action: triage_form
+  - active_loop: triage_form
+  - action: action_compute_triage
